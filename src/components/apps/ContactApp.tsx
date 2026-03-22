@@ -5,6 +5,14 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const CONTACTS = [
   {
+    label: "WhatsApp",
+    value: "(15) 9 8156-2279",
+    icon: "📱",
+    color: "#25D366",
+    action: "open",
+    href: "https://wa.me/5515981562279",
+  },
+  {
     label: "Email",
     value: "gustavo.alessio.g@gmail.com",
     icon: "📧",

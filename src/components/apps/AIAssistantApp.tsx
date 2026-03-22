@@ -156,6 +156,7 @@ GITHUB
 ═══════════════════════════════════════
 CONTATO
 ═══════════════════════════════════════
+• 📱 WhatsApp: (15) 9 8156-2279 (https://wa.me/5515981562279)
 • 📧 Email: gustavo.alessio.g@gmail.com
 • 💼 LinkedIn: https://www.linkedin.com/in/gustavo-gabriel-2750a7185/
 • 🐙 GitHub: https://github.com/gustavoalessio

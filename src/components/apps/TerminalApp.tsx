@@ -113,6 +113,7 @@ const COMMANDS: Record<string, () => string[]> = {
     "│  CONTACT — Informações              │",
     "└─────────────────────────────────────┘",
     "",
+    "  📱 WhatsApp: (15) 9 8156-2279",
     "  📧 Email:    gustavo.alessio.g@gmail.com",
     "  🐙 GitHub:   github.com/gustavoalessio",
     "  💼 LinkedIn: linkedin.com/in/gustavo-gabriel-2750a7185",
