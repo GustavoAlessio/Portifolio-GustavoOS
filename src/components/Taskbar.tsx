@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useOSStore } from "@/store/osStore";
 import { AppName, APP_DEFINITIONS } from "@/types";
+import AppIcon from "./AppIcon";
 
 export default function Taskbar() {
   const { windows, openApp, focusWindow, phase } = useOSStore();
@@ -45,7 +46,7 @@ export default function Taskbar() {
                   }}
                   className="flex items-center gap-2 p-2 rounded-lg hover:bg-[#334155]/50 transition-colors text-left"
                 >
-                  <span className="text-lg">{app.icon}</span>
+                  <AppIcon appId={app.id} size={18} />
                   <span className="text-xs font-mono text-[#E2E8F0] truncate">{app.title}</span>
                 </button>
               ))}
@@ -108,7 +109,7 @@ export default function Taskbar() {
                   opacity: win.isMinimized ? 0.6 : 1,
                 }}
               >
-                <span>{win.icon}</span>
+                <AppIcon appId={win.app} size={14} />
                 <span className="max-w-[100px] truncate">{win.title}</span>
                 {!win.isMinimized && (
                   <span

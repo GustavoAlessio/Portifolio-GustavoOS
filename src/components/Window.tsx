@@ -14,6 +14,7 @@ import AIAssistantApp from "./apps/AIAssistantApp";
 import GitHubApp from "./apps/GitHubApp";
 import ContactApp from "./apps/ContactApp";
 import { APP_DEFINITIONS } from "@/types";
+import AppIcon from "./AppIcon";
 
 const APP_COMPONENTS: Record<string, React.ComponentType> = {
   about: AboutApp,
@@ -141,7 +142,7 @@ export default function Window({ window: win }: WindowProps) {
 
             {/* Title */}
             <div className="flex items-center gap-2 flex-1 min-w-0">
-              <span className="text-base">{win.icon}</span>
+              <AppIcon appId={win.app} size={16} />
               <span
                 className="text-xs font-mono truncate"
                 style={{ color: accentColor }}

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { useOSStore } from "@/store/osStore";
 import { AppName, APP_DEFINITIONS } from "@/types";
 import Window from "./Window";
+import AppIcon from "./AppIcon";
 
 const DESKTOP_ICONS = [
   { app: "about" as AppName, col: 0, row: 0 },
@@ -146,14 +147,16 @@ export default function Desktop() {
               }}
             >
               <div
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-lg flex-shrink-0 transition-all group-hover:scale-110"
+                className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 transition-all group-hover:scale-110"
                 style={{
-                  background: `${def.color}22`,
-                  border: `1px solid ${def.color}44`,
-                  boxShadow: isOpen ? `0 0 10px ${def.color}44` : "none",
+                  background: `linear-gradient(135deg, ${def.color}15, ${def.color}30)`,
+                  border: `1px solid ${def.color}50`,
+                  boxShadow: isOpen
+                    ? `0 0 12px ${def.color}44, inset 0 0 8px ${def.color}15`
+                    : `inset 0 0 8px ${def.color}10`,
                 }}
               >
-                {def.icon}
+                <AppIcon appId={item.app} size={18} className="drop-shadow-sm" />
               </div>
               <span
                 className="icon-label text-xs font-mono truncate px-1.5 py-0.5 rounded transition-all border border-transparent"
@@ -165,6 +168,41 @@ export default function Desktop() {
           );
         })}
       </div>
+
+      {/* ASCII Logo Watermark */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.8, duration: 1.5 }}
+        className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none"
+        style={{ zIndex: 2 }}
+      >
+        <pre
+          className="font-mono leading-tight text-center hidden lg:block"
+          style={{
+            fontSize: "clamp(6px, 1.1vw, 14px)",
+            color: "rgba(0, 245, 255, 0.04)",
+            textShadow: "0 0 40px rgba(0, 245, 255, 0.02)",
+            filter: "blur(0.3px)",
+          }}
+        >
+{`  ██████╗ ██╗   ██╗███████╗████████╗ █████╗ ██╗   ██╗ ██████╗  ██████╗ ███████╗
+ ██╔════╝ ██║   ██║██╔════╝╚══██╔══╝██╔══██╗██║   ██║██╔═══██╗██╔═══██╗██╔════╝
+ ██║  ███╗██║   ██║███████╗   ██║   ███████║██║   ██║██║   ██║██║   ██║███████╗
+ ██║   ██║██║   ██║╚════██║   ██║   ██╔══██║╚██╗ ██╔╝██║   ██║██║   ██║╚════██║
+ ╚██████╔╝╚██████╔╝███████║   ██║   ██║  ██║ ╚████╔╝ ╚██████╔╝╚██████╔╝███████║
+  ╚═════╝  ╚═════╝ ╚══════╝   ╚═╝   ╚═╝  ╚═╝  ╚═══╝   ╚═════╝  ╚═════╝ ╚══════╝`}
+        </pre>
+        <p
+          className="font-mono tracking-[0.5em] mt-3 hidden lg:block"
+          style={{
+            fontSize: "clamp(8px, 0.8vw, 12px)",
+            color: "rgba(123, 97, 255, 0.06)",
+          }}
+        >
+          PORTFOLIO OPERATING SYSTEM v2.4.1
+        </p>
+      </motion.div>
 
       {/* Welcome message */}
       <motion.div

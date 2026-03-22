@@ -6,11 +6,11 @@ import { motion, AnimatePresence } from "framer-motion";
 const CONTACTS = [
   {
     label: "Email",
-    value: "gustavo.alessio@email.com",
+    value: "gustavo.alessio.g@gmail.com",
     icon: "📧",
     color: "#00F5FF",
     action: "copy",
-    href: "mailto:gustavo.alessio@email.com",
+    href: "mailto:gustavo.alessio.g@gmail.com",
   },
   {
     label: "GitHub",
@@ -22,11 +22,11 @@ const CONTACTS = [
   },
   {
     label: "LinkedIn",
-    value: "linkedin.com/in/gustavo-alessio",
+    value: "linkedin.com/in/gustavo-gabriel-2750a7185",
     icon: "💼",
     color: "#60A5FA",
     action: "open",
-    href: "https://linkedin.com/in/gustavo-alessio",
+    href: "https://www.linkedin.com/in/gustavo-gabriel-2750a7185/",
   },
   {
     label: "Localização",
